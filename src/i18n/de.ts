@@ -3,7 +3,7 @@ import type { TKey } from './uk';
 export const de: Record<TKey, string> = {
   // Main menu
   'menu.subtitle': 'Taktische Kerkerschlacht',
-  'menu.local': 'Spiel an einem Gerät',
+  'menu.local': 'Spieler gegen Spieler',
   'menu.vsAI': 'Gegen den Computer spielen',
   'menu.difficulty': 'Schwierigkeit des Computers',
   'menu.rules': 'Spielregeln',
@@ -173,4 +173,18 @@ export const de: Record<TKey, string> = {
   'fig.king.edge': '2 Rebellen + der Brettrand.',
   'fig.king.rock': '2 Rebellen + ein Felsen (zählt als Rand).',
   'fig.king.safe': 'Nur 2 feindliche Seiten: Ein Gardist des Clans ist kein Feind — der König ist sicher.',
+
+  // Settings
+  'menu.settings': 'Einstellungen',
+  'settings.title': 'Einstellungen',
+  'settings.done': 'Fertig',
+  'settings.layout': 'Zwei Spieler an einem Gerät',
+  'settings.layout.auto': 'Automatisch',
+  'settings.layout.facing': 'Gegenüber',
+  'settings.layout.side': 'Standard',
+  'settings.layout.auto.hint':
+    'Auf einem hohen Bildschirm (Hochformat) — Handy, Tablet — wird der Bildschirm geteilt und das Brett dreht sich zum Spieler am Zug. Auf einem breiten Bildschirm: die Standardansicht.',
+  'settings.layout.facing.hint':
+    'Immer: zwei Bildschirmhälften, jede zu ihrem Spieler, und das Brett dreht sich zum Spieler am Zug. Praktisch, wenn das Gerät zwischen den Spielern liegt.',
+  'settings.layout.side.hint': 'Immer ein normaler Bildschirm; das Brett dreht sich nicht.',
 };

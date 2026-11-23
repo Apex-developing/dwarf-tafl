@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useGameStore } from '../store';
 import { RulesModal } from './RulesModal';
+import { SettingsModal } from './SettingsModal';
 import { ASSETS } from '../assets';
 import { useT } from '../i18n';
 import { LanguageSwitcher } from './LanguageSwitcher';
@@ -10,8 +11,9 @@ interface MainMenuProps {
 }
 
 export const MainMenu: React.FC<MainMenuProps> = ({ onStartGame }) => {
-  const { newGame, aiDifficulty, setAiDifficulty, diceSource, setDiceSource } = useGameStore();
+  const { newGame, aiDifficulty, setAiDifficulty } = useGameStore();
   const [showRules, setShowRules] = useState(false);
+  const [showSettings, setShowSettings] = useState(false);
   const t = useT();
 
   const handleStart = (mode: 'local' | 'vsAI') => {
@@ -64,38 +66,6 @@ export const MainMenu: React.FC<MainMenuProps> = ({ onStartGame }) => {
             <span>{t('menu.vsAI')}</span>
           </button>
 
-          {/* Dice source: the app rolls, or the players roll real dice */}
-          <div className="flex flex-col gap-1.5">
-            <span className="text-[11px] uppercase tracking-wider text-stone-500 font-semibold">
-              {t('menu.dice')}
-            </span>
-            <div className="grid grid-cols-2 gap-2" role="group" aria-label={t('menu.dice')}>
-              {(
-                [
-                  ['app', '🎲', t('menu.dice.app')],
-                  ['physical', '✋', t('menu.dice.physical')],
-                ] as const
-              ).map(([source, icon, label]) => (
-                <button
-                  key={source}
-                  onClick={() => setDiceSource(source)}
-                  aria-pressed={diceSource === source}
-                  className={`py-2 rounded-lg border text-sm font-semibold transition flex items-center justify-center gap-1.5 ${
-                    diceSource === source
-                      ? 'border-amber-400 bg-amber-500/15 text-amber-300'
-                      : 'border-stone-700 bg-stone-800/70 text-stone-400 hover:text-stone-200'
-                  }`}
-                >
-                  <span aria-hidden="true">{icon}</span>
-                  {label}
-                </button>
-              ))}
-            </div>
-            <p className="text-[11px] text-stone-500 leading-snug">
-              {t(diceSource === 'physical' ? 'menu.dice.physical.hint' : 'menu.dice.app.hint')}
-            </p>
-          </div>
-
           {/* Computer difficulty */}
           <div className="flex flex-col gap-1.5">
             <span className="text-[11px] uppercase tracking-wider text-stone-500 font-semibold">
@@ -124,12 +94,20 @@ export const MainMenu: React.FC<MainMenuProps> = ({ onStartGame }) => {
             </div>
           </div>
 
-          <button
-            onClick={() => setShowRules(true)}
-            className="w-full py-3 px-6 text-sm font-semibold text-stone-400 hover:text-stone-200 hover:bg-stone-800/50 rounded-xl transition"
-          >
-            📖 {t('menu.rules')}
-          </button>
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              onClick={() => setShowRules(true)}
+              className="py-3 px-3 text-sm font-semibold text-stone-400 hover:text-stone-200 hover:bg-stone-800/50 rounded-xl transition"
+            >
+              📖 {t('menu.rules')}
+            </button>
+            <button
+              onClick={() => setShowSettings(true)}
+              className="py-3 px-3 text-sm font-semibold text-stone-400 hover:text-stone-200 hover:bg-stone-800/50 rounded-xl transition"
+            >
+              ⚙ {t('menu.settings')}
+            </button>
+          </div>
         </div>
 
         {/* Language: round flag buttons at the bottom of the menu */}
@@ -141,6 +119,7 @@ export const MainMenu: React.FC<MainMenuProps> = ({ onStartGame }) => {
       </div>
 
       {showRules && <RulesModal onClose={() => setShowRules(false)} />}
+      {showSettings && <SettingsModal onClose={() => setShowSettings(false)} />}
     </div>
     </div>
   );

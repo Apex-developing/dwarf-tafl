@@ -3,7 +3,7 @@ import type { TKey } from './uk';
 export const en: Record<TKey, string> = {
   // Main menu
   'menu.subtitle': 'Tactical dungeon battle',
-  'menu.local': 'Play on one device',
+  'menu.local': 'Player vs Player',
   'menu.vsAI': 'Play against the computer',
   'menu.difficulty': 'Computer difficulty',
   'menu.rules': 'Game rules',
@@ -168,4 +168,18 @@ export const en: Record<TKey, string> = {
   'fig.king.edge': '2 Rebels + the board edge.',
   'fig.king.rock': '2 Rebels + a rock (counts as the edge).',
   'fig.king.safe': 'Only 2 hostile sides: a Clan guard is not an enemy — the King is safe.',
+
+  // Settings
+  'menu.settings': 'Settings',
+  'settings.title': 'Settings',
+  'settings.done': 'Done',
+  'settings.layout': 'Two players on one device',
+  'settings.layout.auto': 'Auto',
+  'settings.layout.facing': 'Face to face',
+  'settings.layout.side': 'Standard',
+  'settings.layout.auto.hint':
+    'On a tall (portrait) screen — phone, tablet — the screen splits in two and the board turns toward whoever is to move. On a wide screen: the standard view.',
+  'settings.layout.facing.hint':
+    'Always: two half-screens, each facing its player, and the board turns toward whoever is to move. Handy when the device lies between the players.',
+  'settings.layout.side.hint': 'Always one ordinary screen; the board does not turn.',
 };

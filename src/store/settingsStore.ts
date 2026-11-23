@@ -4,18 +4,23 @@ export type Language = 'uk' | 'en' | 'de';
 export const LANGUAGES: readonly Language[] = ['en', 'de', 'uk'];
 
 /**
- * How two players share one device: `facing` splits the screen into two
- * halves, each turned toward its player; `side` is the ordinary one-sided UI.
+ * How two players share one device:
+ * - `facing`: the screen is split into two halves, each turned toward its
+ *   player, and the board turns toward whoever is to move;
+ * - `side`: the ordinary one-sided UI;
+ * - `auto`: `facing` on a tall (portrait) screen, `side` on a wide one. This is
+ *   the default, so desktops and landscape tablets keep the usable layout.
  */
-export type TableLayout = 'facing' | 'side';
+export type TableLayout = 'auto' | 'facing' | 'side';
 
 const readSavedLayout = (): TableLayout => {
   try {
-    if (localStorage.getItem('dwarf_tafl_layout') === 'side') return 'side';
+    const saved = localStorage.getItem('dwarf_tafl_layout');
+    if (saved === 'facing' || saved === 'side') return saved;
   } catch {
     /* storage blocked */
   }
-  return 'facing';
+  return 'auto';
 };
 
 /** English until the player picks a language; the saved choice always wins. */

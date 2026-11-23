@@ -9,20 +9,22 @@ import { RulesModal } from './RulesModal';
 import { useT } from '../i18n';
 import { useBoard } from './useBoard';
 import { FacingScreen } from './FacingScreen';
+import { useResolvedTableLayout } from './tableLayout';
 
 interface GameScreenProps {
   onBackToMenu: () => void;
 }
 
 /**
- * Two players on one device get the face-to-face layout (two mirrored halves);
- * everything else, and anyone who prefers it, gets the one-sided screen.
+ * Two players on one device get the face-to-face layout (two mirrored halves)
+ * when the setting asks for it, or when it is "auto" and the screen is tall;
+ * everything else gets the one-sided screen.
  */
 export const GameScreen: React.FC<GameScreenProps> = ({ onBackToMenu }) => {
   const gameMode = useGameStore((s) => s.gameMode);
-  const tableLayout = useSettingsStore((s) => s.tableLayout);
+  const layout = useResolvedTableLayout();
 
-  return gameMode === 'local' && tableLayout === 'facing' ? (
+  return gameMode === 'local' && layout === 'facing' ? (
     <FacingScreen onBackToMenu={onBackToMenu} />
   ) : (
     <SideScreen onBackToMenu={onBackToMenu} />
