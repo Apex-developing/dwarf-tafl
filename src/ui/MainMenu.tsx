@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useGameStore } from '../store';
 import { RulesModal } from './RulesModal';
 import { SettingsModal } from './SettingsModal';
+import { SupportBanner } from './SupportBanner';
 import { ASSETS } from '../assets';
 import { useT } from '../i18n';
 import { LanguageSwitcher } from './LanguageSwitcher';
@@ -25,7 +26,9 @@ export const MainMenu: React.FC<MainMenuProps> = ({ onStartGame }) => {
     // The page itself scrolls (body is overflow:hidden for the game screen), so
     // a tall menu on a short phone screen never hides its bottom part.
     <div className="relative h-[100dvh] w-full overflow-y-auto overflow-x-hidden bg-gradient-to-b from-stone-950 via-stone-900 to-black text-stone-100 select-none">
-    <div className="relative flex flex-col items-center justify-center min-h-full w-full px-4 py-6">
+    <div className="relative flex flex-col items-center min-h-full w-full px-4 py-4">
+      {/* The card sits in the middle of the free space; the banner and credit hug the bottom */}
+      <div className="relative flex flex-1 items-center justify-center w-full">
       {/* Background ambient glow */}
       <div className="absolute w-[500px] h-[500px] bg-amber-600/10 rounded-full blur-[120px] pointer-events-none" />
 
@@ -116,6 +119,13 @@ export const MainMenu: React.FC<MainMenuProps> = ({ onStartGame }) => {
         </div>
 
         <div className="mt-5 text-[11px] text-stone-500">{t('menu.version', { v: '0.1.0' })}</div>
+      </div>
+      </div>
+
+      {/* Bottom of the screen: donation banner, then the credit line */}
+      <div className="relative z-10 mt-4 flex flex-col items-center gap-2.5 text-center">
+        <SupportBanner />
+        <p className="text-xs text-stone-500">Made by Sergii Trynchuk / Apex-Developing 2026</p>
       </div>
 
       {showRules && <RulesModal onClose={() => setShowRules(false)} />}

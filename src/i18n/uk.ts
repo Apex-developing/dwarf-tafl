@@ -187,6 +187,9 @@ export const uk = {
   'settings.layout.facing.hint':
     'Завжди: два півекрани, кожен до свого гравця, а дошка розвертається до того, хто ходить. Зручно, коли пристрій лежить між гравцями.',
   'settings.layout.side.hint': 'Завжди один звичайний екран, дошка не розвертається.',
+
+  // Support banner
+  'menu.support': 'Підтримаймо наших захисників',
 };
 
 export type TKey = keyof typeof uk;

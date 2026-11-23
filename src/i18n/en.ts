@@ -182,4 +182,7 @@ export const en: Record<TKey, string> = {
   'settings.layout.facing.hint':
     'Always: two half-screens, each facing its player, and the board turns toward whoever is to move. Handy when the device lies between the players.',
   'settings.layout.side.hint': 'Always one ordinary screen; the board does not turn.',
+
+  // Support banner
+  'menu.support': 'Support our defenders',
 };

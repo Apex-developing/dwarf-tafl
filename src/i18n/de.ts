@@ -187,4 +187,7 @@ export const de: Record<TKey, string> = {
   'settings.layout.facing.hint':
     'Immer: zwei Bildschirmhälften, jede zu ihrem Spieler, und das Brett dreht sich zum Spieler am Zug. Praktisch, wenn das Gerät zwischen den Spielern liegt.',
   'settings.layout.side.hint': 'Immer ein normaler Bildschirm; das Brett dreht sich nicht.',
+
+  // Support banner
+  'menu.support': 'Unterstützen wir unsere Verteidiger',
 };
