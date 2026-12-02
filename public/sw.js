@@ -1,6 +1,6 @@
 // Simple Cache-first Service Worker for Dwarf Tafl PWA
 
-const CACHE_NAME = 'dwarf-tafl-v2';
+const CACHE_NAME = 'dwarf-tafl-v3';
 const STATIC_ASSETS = [
   './',
   'index.html',
